@@ -1,5 +1,5 @@
 #!/bin/bash
-# 为 Linux 4.9 内核集成 SUSFS v2.3.0 (NON-GKI) + BakaSU(ReSukiSU) inline hooks
+# 为 Linux 4.9 内核集成 SUSFS v2.4.0 (NON-GKI) + BakaSU(ReSukiSU) inline hooks
 # 用法: integrate_susfs.sh <内核树>
 #
 # 顺序很重要：
@@ -17,7 +17,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 PATCHES="$HERE/../patches"
 cd "$TREE"
 
-echo "=== [1/5] 应用 SUSFS v2.3.0 4.9 内核补丁 ==="
+echo "=== [1/5] 应用 SUSFS v2.4.0 4.9 内核补丁 ==="
 if [ -f fs/susfs.c ] && grep -q "SUSFS_VERSION" include/linux/susfs.h 2>/dev/null; then
   echo "[=] SUSFS 已存在，跳过"
 else

@@ -6,7 +6,7 @@
 | 产物 | 说明 |
 | --- | --- |
 | `dipper-resukisu-nosusfs.zip` | 手动钩子(manual hook)模式，**不含 SUSFS** |
-| `dipper-resukisu-susfs.zip` | SUSFS v2.3.0 内联钩子(inline hook)模式，**含 SUSFS** |
+| `dipper-resukisu-susfs.zip` | SUSFS v2.4.0 内联钩子(inline hook)模式，**含 SUSFS** |
 
 两个包都是 AnyKernel3 格式，用 TWRP / KernelFlasher / EX Kernel Manager 等直接刷入即可（`device.name1=dipper` 校验）。
 
@@ -72,9 +72,9 @@ bash scripts/integrate_susfs.sh kernel
 ```
 .github/workflows/build-dipper.yml   两个变体的 CI 构建 + AnyKernel3 打包 + Release
 scripts/integrate_ksu.py             手动钩子集成（幂等、带断言、含自检）
-scripts/integrate_susfs.sh           SUSFS v2.3.0 补丁 + BakaSU 适配的 inline hook 注入
+scripts/integrate_susfs.sh           SUSFS v2.4.0 补丁 + BakaSU 适配的 inline hook 注入
 scripts/wire_kernelsu.sh             drivers/Makefile+Kconfig 接线 + 符号链接
-patches/susfs_patch_to_4.9.patch     SUSFS v2.3.0 NON-GKI 4.9 内核侧补丁
+patches/susfs_patch_to_4.9.patch     SUSFS v2.4.0 NON-GKI 4.9 内核侧补丁
 patches/susfs_inline_hook_bakasu.sh  官方 inline hook 注入器（针对 BakaSU 适配）
 patches/dipper-4.9-manual-hook.patch 手动钩子改动（参考用 diff，等价于 integrate_ksu.py）
 ```
@@ -84,7 +84,7 @@ patches/dipper-4.9-manual-hook.patch 手动钩子改动（参考用 diff，等�
 - 内核源码：Xiaomi OSS (`MiCode/Xiaomi_Kernel_OpenSource`, 分支 `dipper-q-oss`，GPLv2)
 - ReSukiSU：`Baka-SU/BakaSU`（MIT）
 - SUSFS 4.9 移植：`JackA1ltman/NonGKI_Kernel_Build_2nd`
-  （`Patches/Patch/susfs_patch_to_4.9.patch`，SUSFS v2.3.0 NON-GKI）
+  （`Patches/Patch/susfs_patch_to_4.9.patch`，SUSFS v2.4.0 NON-GKI）
   inline hook 注入器适配自 `chorusfruit-233/OnePlus_SDM845_BakaSU_SUSFS`（BakaSU 三参 `ksu_handle_sys_read` 等）
 - SUSFS 原始项目：`simonpunk/susfs4ksu`（GitLab）
 
